@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>MediaPro Ultra - Search Edition</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="main-container">
+        <aside class="sidebar">
+            <div class="logo"><i class="fa-solid fa-play-circle"></i> MediaPro</div>
+            
+            <button class="btn-import" onclick="document.getElementById('fileInput').click()">
+                <i class="fa-solid fa-plus"></i> Importar Archivos
+            </button>
+
+            <div class="playlist-section">
+                <div class="section-header">
+                    <span>MIS LISTAS</span>
+                    <button onclick="createNewPlaylist()" title="Nueva Lista"><i class="fa-solid fa-folder-plus"></i></button>
+                </div>
+                <div id="playlists-nav" class="playlist-nav"></div>
+            </div>
+
+            <div class="library-section">
+                <h3 id="current-list-name">Biblioteca Total</h3>
+                <div class="search-container">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="searchInput" placeholder="Buscar canción..." oninput="filterSongs()">
+                </div>
+                <div class="list" id="list"></div>
+            </div>
+            
+            <button onclick="clearDatabase()" class="btn-reset">Resetear Aplicación</button>
+        </aside>
+
+        <main class="content">
+            <div class="video-container" id="videoBox" ondblclick="toggleFullscreen()">
+                <canvas id="visualizer"></canvas>
+            </div>
+            <div class="info-track">
+                <h1 id="track-title">Selecciona una pista</h1>
+                <p id="track-artist">Busca, organiza y disfruta tus medios</p>
+            </div>
+        </main>
+    </div>
+
+    <div id="eq-panel" class="eq-panel">
+        <div class="eq-header"><span>🎚️ Ecualizador</span> <button onclick="toggleEQ()">×</button></div>
+        <div class="eq-body">
+            <input type="range" id="masterGain" min="0" max="3" step="0.1" value="1" orient="vertical">
+            <div class="eq-bands">
+                <input type="range" class="eq-band" data-freq="60" min="-20" max="20" value="0" orient="vertical">
+                <input type="range" class="eq-band" data-freq="300" min="-20" max="20" value="0" orient="vertical">
+                <input type="range" class="eq-band" data-freq="1000" min="-20" max="20" value="0" orient="vertical">
+                <input type="range" class="eq-band" data-freq="3000" min="-20" max="20" value="0" orient="vertical">
+                <input type="range" class="eq-band" data-freq="12000" min="-20" max="20" value="0" orient="vertical">
+            </div>
+        </div>
+    </div>
+
+    <footer class="player-bar">
+        <div class="footer-info"><div id="footer-title" class="title">-</div></div>
+        <div class="playback-controls">
+            <div class="control-btns">
+                <button onclick="prev()"><i class="fa-solid fa-backward-step"></i></button>
+                <button class="play-btn" id="btnPlay" onclick="togglePlay()"><i class="fa-solid fa-play"></i></button>
+                <button onclick="next()"><i class="fa-solid fa-forward-step"></i></button>
+            </div>
+            <div class="progress-container">
+                <span id="currentTime">0:00</span>
+                <input id="progressBar" type="range" min="0" max="100" value="0">
+                <span id="totalTime">0:00</span>
+            </div>
+        </div>
+        <div class="volume-controls">
+            <button onclick="toggleFullscreen()"><i class="fa-solid fa-expand"></i></button>
+            <button onclick="toggleEQ()"><i class="fa-solid fa-sliders"></i></button>
+            <input id="volumeBar" type="range" min="0" max="1" step="0.01" value="0.8">
+        </div>
+    </footer>
+
+    <input id="fileInput" type="file" multiple accept="audio/*,video/*" style="display: none" onchange="handleFiles(event)">
+    <script src="script.js"></script>
+</body>
+</html>

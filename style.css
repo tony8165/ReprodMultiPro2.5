@@ -1,0 +1,56 @@
+:root { --bg: #020617; --side: #0f172a; --acc: #3b82f6; --txt: #94a3b8; }
+body { margin: 0; font-family: 'Segoe UI', sans-serif; background: var(--bg); color: white; height: 100vh; overflow: hidden; }
+.main-container { display: flex; height: calc(100vh - 90px); }
+
+/* SCROLLBAR CUSTOM */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #334155; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: var(--acc); }
+
+.sidebar { width: 300px; background: var(--side); padding: 20px; display: flex; flex-direction: column; gap: 15px; border-right: 1px solid rgba(255,255,255,0.05); }
+.logo { font-size: 1.5rem; font-weight: bold; color: var(--acc); margin-bottom: 10px; }
+.btn-import { background: var(--acc); border: none; color: white; padding: 12px; border-radius: 8px; cursor: pointer; font-weight: bold; }
+.btn-reset { background: transparent; border: 1px solid #334155; color: #ef4444; padding: 8px; border-radius: 8px; cursor: pointer; font-size: 0.8rem; margin-top: auto; }
+
+/* ESTILO BÚSQUEDA */
+.search-container { background: rgba(255,255,255,0.05); padding: 8px 12px; border-radius: 8px; display: flex; align-items: center; gap: 10px; margin-bottom: 10px; border: 1px solid rgba(255,255,255,0.1); }
+.search-container i { color: var(--txt); font-size: 0.9rem; }
+.search-container input { background: transparent; border: none; color: white; outline: none; width: 100%; font-size: 0.9rem; }
+
+.playlist-nav { display: flex; flex-direction: column; gap: 5px; max-height: 120px; overflow-y: auto; padding-right: 5px; }
+.pl-link { padding: 8px; border-radius: 6px; cursor: pointer; font-size: 0.85rem; transition: 0.2s; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pl-link.active { background: var(--acc); color: white; }
+
+.library-section { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+.list { flex: 1; overflow-y: auto; padding-right: 5px; }
+
+.item { display: flex; align-items: center; padding: 8px 10px; border-radius: 6px; cursor: pointer; margin-bottom: 2px; transition: 0.2s; gap: 10px; }
+.item:hover { background: rgba(255,255,255,0.05); }
+.item.active { background: rgba(59, 130, 246, 0.1); color: var(--acc); }
+.item span { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 0.85rem; }
+
+.actions { display: flex; gap: 4px; }
+.btn-action { background: rgba(255,255,255,0.08); border: none; color: white; width: 22px; height: 22px; border-radius: 4px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; }
+.btn-plus:hover { background: var(--acc); }
+.btn-minus:hover { background: #ef4444; }
+
+.content { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; }
+.video-container { width: 100%; max-width: 800px; aspect-ratio: 16/9; background: #000; border-radius: 12px; position: relative; overflow: hidden; }
+.video-container:fullscreen { max-width: none; width: 100vw; height: 100vh; border-radius: 0; }
+#visualizer { position: absolute; width: 100%; height: 100%; }
+video, audio { width: 100%; height: 100%; position: relative; z-index: 2; object-fit: contain; }
+
+.player-bar { height: 90px; background: #0f172a; display: grid; grid-template-columns: 1fr 2fr 1fr; align-items: center; padding: 0 20px; border-top: 1px solid rgba(255,255,255,0.1); }
+.playback-controls { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.control-btns { display: flex; gap: 20px; align-items: center; }
+.play-btn { background: white; color: black; width: 40px; height: 40px; border-radius: 50%; border: none; cursor: pointer; }
+.progress-container { width: 100%; display: flex; gap: 10px; font-size: 0.7rem; color: var(--txt); }
+.progress-container input { flex: 1; accent-color: var(--acc); }
+.volume-controls { display: flex; gap: 15px; align-items: center; justify-content: flex-end; }
+.volume-controls button { background: none; border: none; color: white; cursor: pointer; }
+
+.eq-panel { position: absolute; bottom: 100px; right: 20px; background: #1e293b; padding: 20px; border-radius: 12px; display: none; border: 1px solid var(--acc); z-index: 100; }
+.eq-panel.active { display: block; }
+.eq-body { display: flex; gap: 15px; }
+input[type="range"][orient="vertical"] { appearance: slider-vertical; width: 8px; height: 100px; }
